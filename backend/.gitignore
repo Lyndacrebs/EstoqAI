@@ -1,7 +1,0 @@
-node_modules/
-.env
-*.db
-*.sqlite
-*.sqlite3
-# fotos das notas fiscais enviadas pelos usuários
-uploads/
