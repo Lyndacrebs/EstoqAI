@@ -1,0 +1,252 @@
+{
+ "nfce-5.jpg": {
+  "tipo": "nfce",
+  "cnpj": null,
+  "numero": null,
+  "itens": [
+   {
+    "d": "GRELHA ALUM",
+    "q": 1,
+    "u": "pç",
+    "v": 10.9
+   }
+  ]
+ },
+ "nfce-4.jpg": {
+  "tipo": "nfce",
+  "cnpj": "00.000.000/0000-00",
+  "fornecedor": "SUA EMPRESA LTDA-ME",
+  "numero": 1,
+  "serie": 1,
+  "itens": [
+   {
+    "d": "TORNEIRA PL",
+    "q": 2,
+    "u": "pç",
+    "v": 35
+   },
+   {
+    "d": "MANGUEIRA BORRACHA MEGA",
+    "q": 1,
+    "u": "pç",
+    "v": 42.5
+   }
+  ]
+ },
+ "nfce-3.jpg": {
+  "tipo": "nfce",
+  "cnpj": "92.101.146/0001-41",
+  "fornecedor": "Cruzeiro Automacao Comercial Ltda",
+  "numero": 139,
+  "serie": 2,
+  "itens": [
+   {
+    "d": "Pao Frances",
+    "q": 1,
+    "u": "kg",
+    "v": 5.99
+   }
+  ]
+ },
+ "danfe-4.png": {
+  "tipo": "danfe",
+  "cnpj": "08.187.168/0001-60",
+  "fornecedor": "TECNOSPEED & TECNOLOGIA",
+  "numero": 5548164,
+  "serie": 500,
+  "itens": [
+   {
+    "d": "MELAO",
+    "q": 1,
+    "u": "cx",
+    "v": 0.01
+   }
+  ]
+ },
+ "danfe-3.jpg": {
+  "tipo": "danfe",
+  "cnpj": null,
+  "fornecedor": "EMPRESA MODELO LTDA",
+  "numero": 555,
+  "serie": 1,
+  "itens": [
+   {
+    "d": "mpada dicr",
+    "q": 4,
+    "u": "cx",
+    "v": 45
+   },
+   {
+    "d": "mpada fluorescente",
+    "q": 5,
+    "u": "cx",
+    "v": 10
+   }
+  ]
+ },
+ "danfe-2.png": {
+  "tipo": "danfe",
+  "cnpj": "00.000.000/0000-01",
+  "fornecedor": "EMPRESA EXEMPLO DE TRANSPORTADORAS",
+  "numero": 5,
+  "serie": 3,
+  "itens": [
+   {
+    "d": "PRODUTO EXEMPLO",
+    "q": 30,
+    "u": "un",
+    "v": 25
+   }
+  ]
+ },
+ "nfce-2.jpg": {
+  "tipo": "nfce",
+  "cnpj": "07.739.028/0001-94",
+  "fornecedor": "IMPERIO DA SERRA COM. DE FRUTAS E LEGUMES LTDA",
+  "numero": 20067,
+  "serie": 116,
+  "itens": [
+   {
+    "d": "DRUMET",
+    "q": 1,
+    "u": "kg",
+    "v": 9.98
+   },
+   {
+    "d": "GOIABA",
+    "q": 1,
+    "u": "kg",
+    "v": 3.99
+   },
+   {
+    "d": "CHOC LIQ",
+    "q": 1,
+    "u": "un",
+    "v": 1.99
+   },
+   {
+    "d": "LEITE",
+    "q": 1,
+    "u": "un",
+    "v": 3.49
+   },
+   {
+    "d": "POKAN",
+    "q": 1,
+    "u": "kg",
+    "v": 2.99
+   },
+   {
+    "d": "BATATA DOCE",
+    "q": 1,
+    "u": "kg",
+    "v": 1.99
+   },
+   {
+    "d": "ABOBRINHA",
+    "q": 1,
+    "u": "kg",
+    "v": 3.99
+   },
+   {
+    "d": "PIPOCA",
+    "q": 2,
+    "u": "un",
+    "v": 2.99
+   },
+   {
+    "d": "BATATA LAVADA",
+    "q": 1,
+    "u": "kg",
+    "v": 1.49
+   },
+   {
+    "d": "QUIABO",
+    "q": 1,
+    "u": "un",
+    "v": 5.99
+   },
+   {
+    "d": "MUSCULO",
+    "q": 1,
+    "u": "kg",
+    "v": 25.99
+   },
+   {
+    "d": "JILO",
+    "q": 1,
+    "u": "kg",
+    "v": 2.99
+   },
+   {
+    "d": "VAGEM",
+    "q": 1,
+    "u": "un",
+    "v": 3.99
+   },
+   {
+    "d": "ABOBORA",
+    "q": 1,
+    "u": "kg",
+    "v": 1.99
+   },
+   {
+    "d": "MANGA",
+    "q": 1,
+    "u": "kg",
+    "v": 3.99
+   }
+  ]
+ },
+ "danfe-1.png": {
+  "tipo": "danfe",
+  "cnpj": "90.627.936/0001-30",
+  "fornecedor": "Empresa Teste LTDA",
+  "numero": 175,
+  "serie": 1,
+  "itens": [
+   {
+    "d": "mpada dicr",
+    "q": 4,
+    "u": "cx",
+    "v": 45
+   },
+   {
+    "d": "mpada fluorescente",
+    "q": 5,
+    "u": "cx",
+    "v": 10
+   }
+  ]
+ },
+ "nfe-1.jpg": {
+  "tipo": "danfe",
+  "cnpj": "22.222.222/0001-22",
+  "fornecedor": "Magazine Viber Ltda",
+  "numero": 200017,
+  "serie": 1,
+  "itens": [
+   {
+    "d": "Caixa pl",
+    "q": 10,
+    "u": "un",
+    "v": 40
+   }
+  ]
+ },
+ "nfce-1.jpg": {
+  "tipo": "nfce",
+  "cnpj": "03.821.728/0001-72",
+  "fornecedor": "CENTRO DE JARDINAGEM JUNKES LTDA EPP",
+  "numero": 31881,
+  "serie": 7,
+  "itens": [
+   {
+    "d": "PIMENTA CH",
+    "q": 1,
+    "u": "un",
+    "v": 13.2
+   }
+  ]
+ }
+}
