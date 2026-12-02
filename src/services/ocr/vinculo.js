@@ -96,7 +96,7 @@ function vincularProduto(descricao, produtosAtivos) {
     else if (Math.abs(nota - melhor.nota) <= 0.001) empate = true;
   }
   // Em caso de empate entre produtos diferentes é melhor não ligar nada: o usuário escolhe na conferência
-  return melhor && !empate ? { id: melhor.produto.id, nome: melhor.produto.nome } : null;
+  return melhor && !empate ? { id: melhor.produto.id, nome: melhor.produto.nome, unidade: melhor.produto.unidade ?? null } : null;
 }
 
 module.exports = { vincularProduto, similaridade, palavras };

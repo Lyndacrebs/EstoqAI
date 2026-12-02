@@ -299,9 +299,9 @@ const notasFiscais = {
       const achado = db.produtos.find(
         (p) => p.ativo && [...p.palavrasChave, p.nome].some((k) => normalizeText(k).length >= 3 && texto.includes(normalizeText(k)))
       );
-      return { id: i + 1, ...it, produtoVinculado: achado ? { id: achado.id, nome: achado.nome } : null };
+      return { id: i + 1, ...it, produtoVinculado: achado ? { id: achado.id, nome: achado.nome, unidade: achado.unidade } : null };
     });
-    return { leituraId, nomeSugerido: db.leituraNF.nomeSugerido, itens };
+    return { leituraId, nomeSugerido: db.leituraNF.nomeSugerido, dadosNota: db.leituraNF.dadosNota, itens };
   },
 
   // Confirma a conferência: soma o estoque dos produtos que já existem e registra a NF

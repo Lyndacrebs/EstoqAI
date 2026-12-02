@@ -122,6 +122,7 @@ export default function NovaEntrada() {
         <NFReview
           itens={s.itens} setItens={(itens) => setS((x) => ({ ...x, itens }))}
           nome={s.nome} setNome={(nome) => setS((x) => ({ ...x, nome }))}
+          dadosNota={s.leitura?.dadosNota}
           onConfirm={confirmarConferencia} onCancel={recomecar} enviando={enviando} erro={erro} />
       )}
     </>

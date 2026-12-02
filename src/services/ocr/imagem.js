@@ -81,18 +81,6 @@ async function preparar(origem, modo = 'normal') {
   return img.sharpen().png().toBuffer();
 }
 
-// Recorta uma faixa da imagem já preparada (frações de 0 a 1) para ler de novo só aquela parte
-async function recortarRegiao(buffer, { x = 0, y = 0, largura = 1, altura = 1 }, ampliar = 1) {
-  const meta = await sharp(buffer).metadata();
-  const left = Math.max(0, Math.round(x * meta.width));
-  const top = Math.max(0, Math.round(y * meta.height));
-  const width = Math.min(meta.width - left, Math.round(largura * meta.width));
-  const height = Math.min(meta.height - top, Math.round(altura * meta.height));
-  let img = sharp(buffer).extract({ left, top, width, height });
-  if (ampliar !== 1) img = img.resize({ width: Math.round(width * ampliar), kernel: 'lanczos3' });
-  return img.png().toBuffer();
-}
-
 // Apaga as linhas das tabelas da DANFE: o Tesseract se confunde quando o texto está encostado em bordas
 async function removerLinhas(buffer) {
   const { data, info } = await sharp(buffer).grayscale().raw().toBuffer({ resolveWithObject: true });
@@ -128,4 +116,4 @@ async function removerLinhas(buffer) {
   return sharp(saida, { raw: { width, height, channels: 1 } }).png().toBuffer();
 }
 
-module.exports = { preparar, recortarRegiao, recortarFolha, removerLinhas };
+module.exports = { preparar, removerLinhas };

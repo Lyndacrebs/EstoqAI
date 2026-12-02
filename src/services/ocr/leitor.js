@@ -37,13 +37,13 @@ function montarLinhas(tsv) {
   }).sort((a, b) => a.y - b.y || a.x - b.x);
 }
 
-// Lê uma imagem (Buffer). psm: 'auto' para página inteira, 'bloco' para uma região só de texto corrido.
+// Lê uma imagem (Buffer) como página inteira.
 // As leituras entram numa fila: o mesmo trabalhador não pode processar duas imagens ao mesmo tempo.
-function ler(imagem, psm = 'auto') {
+function ler(imagem) {
   const tarefa = fila.then(async () => {
     const w = await obterTrabalhador();
     await w.setParameters({
-      tessedit_pageseg_mode: psm === 'bloco' ? PSM.SINGLE_BLOCK : PSM.AUTO,
+      tessedit_pageseg_mode: PSM.AUTO,
       preserve_interword_spaces: '1'
     });
     const { data } = await w.recognize(imagem, {}, { text: true, tsv: true });

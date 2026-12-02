@@ -2,18 +2,63 @@
 
 API em **Node.js + Express + SQLite** do sistema de estoque EstoqAI. Atende ao frontend React e às regras de negócio definidas pelo grupo.
 
-## Como rodar
+## Como rodar a demonstração (do zero)
+
+Custo zero: tudo roda no seu computador, e a leitura por IA usa o plano grátis do Google (sem cartão).
+
+**Precisa ter:** Node.js **22.13 ou mais novo** (`node -v` para conferir; baixe a versão LTS em https://nodejs.org) e internet para a IA.
+
+**1. Instalar** (na pasta do projeto, onde está este README):
 
 ```bash
-cd backend
 npm install
-cp .env.example .env     # depois edite o JWT_SECRET (instruções dentro do arquivo)
-npm start                # ou: npm run dev  (reinicia sozinho ao salvar)
+cd frontend && npm install && cd ..
 ```
 
-A API sobe em `http://localhost:3001/api`. Na primeira execução o banco (`src/database/database.sqlite`) é criado e entra o administrador inicial: **admin@estoqai.com / admin123** (troque a senha depois do primeiro acesso).
+**2. Criar a chave grátis da IA (uma vez só)**
 
-Para usar com o frontend: na pasta do frontend, `.env` com `VITE_API_URL=http://localhost:3001/api`, depois `npm run dev`. O endereço do frontend precisa estar em `CORS_ORIGIN` (já vem o padrão do Vite).
+1. Entre em https://aistudio.google.com/apikey com uma conta Google.
+2. Clique em **Create API key** (ou "Criar chave de API") e copie a chave.
+
+**3. Configurar o backend**
+
+```bash
+cp .env.example .env
+```
+
+Abra o `.env` e cole a chave em `GEMINI_API_KEY=` (sem aspas nem espaços). Troque também o `JWT_SECRET` por qualquer texto longo. No Windows, se o `cp` não funcionar, copie o arquivo `.env.example` e renomeie a cópia para `.env`.
+
+**4. Testar a IA** (lê uma nota de exemplo; gasta 1 leitura da cota grátis):
+
+```bash
+npm run verificar:ia
+```
+
+Deve aparecer `IA FUNCIONANDO` e os itens da nota. Se der erro, a própria mensagem diz o que fazer (chave errada, sem internet, limite grátis etc.).
+
+**5. Ligar o sistema** (dois terminais):
+
+```bash
+npm start                        # terminal 1: backend em http://localhost:3001
+```
+
+```bash
+cd frontend && cp .env.example .env
+```
+
+No `frontend/.env`, troque para `VITE_USE_MOCK=false` (com `true` a tela usa dados falsos e não lê nota de verdade). Depois:
+
+```bash
+cd frontend && npm run dev       # terminal 2: abra http://localhost:5173
+```
+
+Ao ligar, o backend escreve se a IA está ligada (`Leitura de notas: IA ligada`) ou desligada.
+
+**6. Usar:** entre com **admin@estoqai.com / admin123** (troque a senha depois), vá em **Nova entrada (NF)** e mande a foto de uma nota (cupom, NFC-e, SAT ou DANFE). Na conferência, confira os itens com certeza abaixo de 85%, ligue os itens a produtos já cadastrados se quiser, e confirme.
+
+**Limites do plano grátis:** o Google limita quantas leituras por minuto e por dia cada modelo aceita (os números mudam; veja em https://aistudio.google.com, menu "Rate limit"). Quando o limite acaba, o sistema tenta o próximo modelo da lista e, se nenhum responder, lê a nota no **modo simples** (Tesseract, no próprio computador), que erra bem mais; a tela avisa em destaque e diz o motivo. No plano grátis o Google pode usar as fotos enviadas para melhorar os produtos dele: para a demonstração, use notas sem dados sensíveis.
+
+**Banco de dados:** criado sozinho na primeira execução em `src/database/database.sqlite`. Para recomeçar a demonstração do zero, pare o backend e apague esse arquivo (e a pasta `uploads/`).
 
 ## Testes
 
@@ -21,7 +66,7 @@ Para usar com o frontend: na pasta do frontend, `.env` com `VITE_API_URL=http://
 npm test
 ```
 
-Sobe a API com um banco temporário e executa 13 cenários que seguem o roteiro de aceitação (login, sessão derrubada na hora, recuperação de senha, entrada por NF, saídas, ajuste manual, auditoria, dashboard, permissões e concorrência). Não mexe no seu banco real.
+Sobe a API com um banco temporário e executa os cenários do roteiro de aceitação (login, sessão derrubada na hora, recuperação de senha, entrada por NF, saídas, ajuste manual, auditoria, dashboard, permissões e concorrência) e os testes da leitura de notas (sem gastar a cota da IA). Não mexe no seu banco real.
 
 ## Estrutura
 
@@ -37,7 +82,8 @@ src/
   repositories/      consultas SQL
   services/          ocrService.js  <- ponto de encaixe da leitura da nota (OCR)
   utils/             datas, textos, identificadores (EST-0001...), serializadores, erros
-tests/api.test.js
+tests/              api.test.js, ocr.test.js e fotos de notas com gabarito (fixtures/notas)
+scripts/            avaliar-ocr.js (precisão), verificar-ia.js (chave da IA), testar-leitor-codigo.js
 ```
 
 ## O que o sistema faz
@@ -54,6 +100,23 @@ tests/api.test.js
 
 ## Leitura da nota (OCR)
 
+**Leitura por IA (principal):** a foto vai para o Gemini, no plano gratuito do Google AI Studio (uma requisição por nota). Crie a chave grátis em https://aistudio.google.com/apikey e coloque no `.env` (passo a passo em "Como rodar a demonstração"):
+
+```
+GEMINI_API_KEY=sua-chave
+# opcional: modelos em ordem de preferência (padrão: gemini-flash-lite-latest,gemini-4-hydrogen,gemini-3.8-flash)
+# GEMINI_MODELOS=gemini-flash-lite-latest,gemini-4-hydrogen
+# GEMINI_ENABLED=false   desliga a IA e usa só a leitura local
+```
+
+A IA devolve, para cada item e para a nota, a **certeza** (0 a 100) que ela mesma tem da leitura; a resposta da rota traz `certeza` em cada item e em `dadosNota`, além de `dadosNota.leitura` (`ia` ou `local`). Se o modelo estiver sobrecarregado ou a cota grátis acabar, o sistema tenta o próximo modelo da lista; se nenhum responder (ou sem chave/sem internet), lê a foto localmente com o Tesseract, descrito abaixo, e a certeza passa a ser a confiança do próprio Tesseract. Nesse caso `dadosNota.motivoSemIa` diz o porquê (`desligada`, `chave`, `cota`, `sobrecarga`, `conexao`, `naoNota`, `erro`) e o primeiro aviso explica em texto; a tela mostra esse aviso em destaque. No plano grátis o Google pode usar o conteúdo enviado para melhorar os produtos dele.
+
+**PDF:** cada página é convertida em imagem (`src/services/ocr/pdf.js`, até 4 páginas) e lida como foto; as páginas vão juntas numa única requisição. O texto embutido no PDF não é usado.
+
+**Tela de conferência (frontend):** mostra a certeza da nota e de cada item; itens abaixo de 85% ficam destacados (amarelo de 70 a 84%, vermelho abaixo de 70%), junto com os avisos da leitura.
+
+**Leitura local (reserva):**
+
 A leitura usa Tesseract (`tesseract.js`, idioma português) e `sharp` para preparar a imagem. O ponto de entrada continua sendo `lerNota()` em `src/services/ocrService.js`; o trabalho fica em `src/services/ocr/`:
 
 - `imagem.js` prepara a foto (rotação, contraste, remoção de linhas de tabela)
@@ -65,7 +128,9 @@ A leitura usa Tesseract (`tesseract.js`, idioma português) e `sharp` para prepa
 
 Foto que não dá para ler gera erro e o usuário vê "Não foi possível ler a nota. Tente outra foto.". Cada item volta com `avisos` (ex.: valor não lido, quantidade com vírgula arredondada) e a resposta traz `dadosNota` (tipo, número, série, chave, data).
 
-Comandos: `npm test` (rápido, sem OCR real), `npm run test:ocr` (mede a precisão nas fotos de `tests/fixtures/notas`, leva alguns minutos) e `npm run test:codigo` (leitor de código de barras com imagens degradadas).
+Comandos: `npm test` (rápido, sem OCR real), `npm run verificar:ia` (confere a chave lendo uma nota de exemplo), `npm run test:ocr` (mede a precisão nas fotos de `tests/fixtures/notas`, leva alguns minutos) e `npm run test:codigo` (leitor de código de barras com imagens degradadas).
+
+Medição (`npm run test:ocr`): o gabarito fica em `tests/fixtures/notas/esperado.json` (26 notas, 124 itens: DANFE, NFC-e, SAT, ECF e um PDF). Opções: `--so danfe` (só algumas fotos), `--detalhe` (item por item, o que faltou ou veio errado), `--texto` (guarda o texto lido em `tests/ocr-resultados/texto/`), `--salvar nome` e `--comparar nome` (guarda e compara resultados em `tests/ocr-resultados/`). Para acrescentar uma nota: coloque a foto na pasta e a entrada correspondente no `esperado.json`.
 
 ## Pontos para ter em mente
 

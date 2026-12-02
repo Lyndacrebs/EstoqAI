@@ -13,7 +13,8 @@ const UNIDADES = {
   fd: ['fd', 'fardo'],
   rl: ['rl', 'rolo'],
   sc: ['sc', 'saco'],
-  cj: ['cj', 'conj', 'conjunto', 'kit']
+  cj: ['cj', 'conj', 'conjunto', 'kit'],
+  dp: ['dp', 'display', 'disp']
 };
 
 const MAPA = new Map();

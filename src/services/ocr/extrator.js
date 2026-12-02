@@ -383,6 +383,7 @@ function fecharItens(brutos) {
       quantidade,
       unidade: unidade || 'un',
       valorUnitario: valorUnitario ?? 0,
+      certeza: b.certeza ?? null,
       avisos
     };
   }).filter((i) => i.descricaoOriginal && i.descricaoOriginal.length >= 2);

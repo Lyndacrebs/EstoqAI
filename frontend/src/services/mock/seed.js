@@ -34,9 +34,9 @@ export function criarBancoMock() {
     ],
 
     notasFiscais: [
-      { id: "NF-0001", nome: "Papelaria Nova Ltda — CNPJ 12.345.678/0001-90", data: daysAgo(1), usuarioResponsavel: "Usuário Teste 2", imagemUrl: null, itens: [{ nome: "Papel A4 75g (pacote 500fl)", quantidade: 20, unidade: "pct", valorUnitario: 24.9 }] },
-      { id: "NF-0002", nome: "Distribuidora Limpa Bem — CNPJ 98.765.432/0001-11", data: daysAgo(8), usuarioResponsavel: "Usuário Teste 1", imagemUrl: null, itens: [{ nome: "Detergente neutro 500ml", quantidade: 30, unidade: "un", valorUnitario: 2.3 }, { nome: "Álcool em gel 500ml", quantidade: 15, unidade: "un", valorUnitario: 9.5 }] },
-      { id: "NF-0003", nome: "Tech Supply Comércio — CNPJ 45.678.912/0001-22", data: daysAgo(20), usuarioResponsavel: "Usuário Teste 2", imagemUrl: null, itens: [{ nome: "Mouse óptico USB preto", quantidade: 10, unidade: "un", valorUnitario: 19.9 }] },
+      { id: "NF-0001", nome: "Papelaria Nova Ltda — CNPJ 12.345.678/0001-90", data: daysAgo(1), usuarioResponsavel: "Usuário Teste 2", imagemUrl: null, itens: [{ nome: "Papel A4 75g (pacote 500fl)", quantidade: 20, unidade: "pct", valorUnitario: 24.9, certeza: 97 }] },
+      { id: "NF-0002", nome: "Distribuidora Limpa Bem — CNPJ 98.765.432/0001-11", data: daysAgo(8), usuarioResponsavel: "Usuário Teste 1", imagemUrl: null, itens: [{ nome: "Detergente neutro 500ml", quantidade: 30, unidade: "un", valorUnitario: 2.3, certeza: 92 }, { nome: "Álcool em gel 500ml", quantidade: 15, unidade: "un", valorUnitario: 9.5 }] },
+      { id: "NF-0003", nome: "Tech Supply Comércio — CNPJ 45.678.912/0001-22", data: daysAgo(20), usuarioResponsavel: "Usuário Teste 2", imagemUrl: null, itens: [{ nome: "Mouse óptico USB preto", quantidade: 10, unidade: "un", valorUnitario: 19.9, certeza: 61 }] },
     ],
 
     auditoria: [
@@ -66,11 +66,12 @@ export function criarBancoMock() {
     // o que a "leitura da NF" devolve no modo de teste
     leituraNF: {
       nomeSugerido: "Fornecedora Exemplo Ltda — CNPJ 12.345.678/0001-90",
+      dadosNota: { certeza: 88, leitura: "ia", motivoSemIa: null, avisos: [] },
       itens: [
-        { descricaoOriginal: "PAPEL SULFITE A4 75G 500FL", quantidade: 20, unidade: "pct", valorUnitario: 24.9 },
-        { descricaoOriginal: "DETERGENTE INCOLOR 500ML", quantidade: 30, unidade: "un", valorUnitario: 2.3 },
-        { descricaoOriginal: "GARRAFA TERMICA INOX 1L", quantidade: 6, unidade: "un", valorUnitario: 58.0 },
-        { descricaoOriginal: "MOUSE OPTICO USB PRETO", quantidade: 10, unidade: "un", valorUnitario: 19.9 },
+        { descricaoOriginal: "PAPEL SULFITE A4 75G 500FL", quantidade: 20, unidade: "pct", valorUnitario: 24.9, certeza: 97 },
+        { descricaoOriginal: "DETERGENTE INCOLOR 500ML", quantidade: 30, unidade: "un", valorUnitario: 2.3, certeza: 92 },
+        { descricaoOriginal: "GARRAFA TERMICA INOX 1L", quantidade: 6, unidade: "un", valorUnitario: 58.0, certeza: 74, avisos: ["O valor unitário não bate com o total da nota. Confira."] },
+        { descricaoOriginal: "MOUSE OPTICO USB PRETO", quantidade: 10, unidade: "un", valorUnitario: 19.9, certeza: 61 },
       ],
     },
   };
